@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tap Wars – Play with Friends</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #00e5ff;
+      margin-top: 15px;
+    }
+    button:hover { opacity: 0.85; }
+    .score { font-size: 24px; margin: 10px 0; }
+    input {
+      padding: 10px;
+      width: 90%;
+      border-radius: 8px;
+      border: none;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⚔️ Tap Wars</h2>
+    <p>Share the same link & compete who taps more in 10 seconds</p>
+    <input id="name" placeholder="Enter your name" />
+    <div class="score">Score: <span id="score">0</span></div>
+    <button onclick="tap()">TAP 🔥</button>
+    <p id="status"></p>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let room = params.get('room');
+    if (!room) {
+      room = Math.random().toString(36).substring(2, 8);
+      window.history.replaceState({}, '', '?room=' + room);
+    }
+
+    let score = 0;
+    let started = false;
+    const scoreEl = document.getElementById('score');
+    const statusEl = document.getElementById('status');
+
+    function tap() {
+      if (!started) {
+        started = true;
+        statusEl.innerText = 'Game started! 10 seconds…';
+        setTimeout(endGame, 10000);
+      }
+      score++;
+      scoreEl.innerText = score;
+      localStorage.setItem(room + '_score', score);
+    }
+
+    function endGame() {
+      const name = document.getElementById('name').value || 'Player';
+      localStorage.setItem(room + '_player', name);
+      statusEl.innerText = 'Time up! Share link & compare scores 🔗';
+    }
+  </script>
+</body>
+</html>
